@@ -120,6 +120,6 @@ class MainActivity : ComponentActivity() {
     override fun onDestroy() {
         super.onDestroy()
         cameraExecutor.shutdown()
-        if(::detector.isInitialized()) detector.close()
+        detector.close()
     }
 }
