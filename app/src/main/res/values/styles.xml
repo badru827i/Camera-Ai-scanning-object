@@ -1,0 +1,9 @@
+<resources>
+    <style name="Theme.ObjectScanner" parent="Theme.MaterialComponents.DayNight.NoActionBar">
+        <item name="android:fontFamily">sans</item>
+        <item name="android:colorAccent">#56E8FF</item>
+        <item name="android:navigationBarColor">#050B16</item>
+        <item name="android:statusBarColor">#050B16</item>
+        <item name="android:windowLightStatusBar">false</item>
+    </style>
+</resources>
