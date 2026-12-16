@@ -18,6 +18,7 @@ import androidx.camera.lifecycle.ProcessCameraProvider
 import androidx.camera.view.PreviewView
 import com.google.mlkit.vision.common.InputImage
 import com.google.mlkit.vision.objects.ObjectDetection
+import com.google.mlkit.vision.objects.ObjectDetector
 import com.google.mlkit.vision.objects.defaults.ObjectDetectorOptions
 import java.util.concurrent.ExecutorService
 import java.util.concurrent.Executors
@@ -40,13 +41,15 @@ class MainActivity : ComponentActivity() {
     @Volatile private var processing = false
     @Volatile private var cameraStarting = false
 
-    private val detector by lazy {
+    private var detectorInstance: ObjectDetector? = null
+
+    private fun detector(): ObjectDetector = detectorInstance ?: run {
         val options = ObjectDetectorOptions.Builder()
             .setDetectorMode(ObjectDetectorOptions.STREAM_MODE)
             .enableMultipleObjects()
             .enableClassification()
             .build()
-        ObjectDetection.getClient(options)
+        ObjectDetection.getClient(options).also { detectorInstance = it }
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -162,7 +165,7 @@ class MainActivity : ComponentActivity() {
         processing = true
         try {
             val input = InputImage.fromMediaImage(mediaImage, proxy.imageInfo.rotationDegrees)
-            detector.process(input)
+            detector().process(input)
                 .addOnSuccessListener { detected ->
                     val objects = detected.map { obj ->
                         val label = obj.labels.maxByOrNull { it.confidence }
@@ -235,7 +238,8 @@ class MainActivity : ComponentActivity() {
         cameraProvider?.unbindAll()
         cameraProvider = null
         cameraExecutor.shutdown()
-        if (this::detector.isInitialized) detector.close()
+        detectorInstance?.close()
+        detectorInstance = null
         super.onDestroy()
     }
 }
