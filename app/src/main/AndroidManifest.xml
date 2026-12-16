@@ -3,7 +3,8 @@
     <uses-feature android:name="android.hardware.camera" android:required="false" />
     <application android:allowBackup="false" android:label="AI Object Scanner"
         android:supportsRtl="true" android:theme="@style/Theme.ObjectScanner">
-        <activity android:name=".MainActivity" android:exported="true" android:screenOrientation="portrait">
+        <activity android:name=".MainActivity" android:exported="true" android:screenOrientation="portrait"
+            android:windowSoftInputMode="adjustResize">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
